@@ -1,0 +1,197 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "🤑 Steal an OG 🤑",
+   Icon = 0, -- Icon in Topbar. Can use Lucide Icons (string) or Roblox Image (number). 0 to use no icon (default).
+   LoadingTitle = "Loading Boritos BEST Script!",
+   LoadingSubtitle = "by Borito",
+   Theme = "Default", -- Check https://docs.sirius.menu/rayfield/configuration/themes
+
+   ToggleUIKeybind = "K", -- The keybind to toggle the UI visibility (string like "K" or Enum.KeyCode)
+
+   DisableRayfieldPrompts = false,
+   DisableBuildWarnings = false, -- Prevents Rayfield from warning when the script has a version mismatch with the interface
+
+   ConfigurationSaving = {
+      Enabled = false,
+      FolderName = nil, -- Create a custom folder for your hub/game
+      FileName = "BoritosFolder"
+   },
+
+   Discord = {
+      Enabled = false, -- Prompt the user to join your Discord server if their executor supports it
+      Invite = "noinvitelink", -- The Discord invite code, do not include discord.gg/. E.g. discord.gg/ ABCD would be ABCD
+      RememberJoins = true -- Set this to false to make them join the discord every time they load it up
+   },
+
+   KeySystem = true, -- Set this to true to use our key system
+   KeySettings = {
+      Title = "Boritos Key System",
+      Subtitle = "Key System",
+      Note = "Friend borito himself to get the key or give him money", -- Use this to tell the user how to get a key
+      FileName = "BoritosKey", -- It is recommended to use something unique as other scripts using Rayfield may overwrite your key file
+      SaveKey = true, -- The user's key will be saved, but if you change the key, they will be unable to use your script
+      GrabKeyFromSite = false, -- If this is true, set Key below to the RAW site you would like Rayfield to get the key from
+      Key = {"MangoSixSeven"} -- List of keys that will be accepted by the system, can be RAW file links (pastebin, github etc) or simple strings ("hello","key22")
+   }
+})
+
+
+
+
+
+local MainTab = Window:CreateTab("🏠 Home 🏠", nil) -- Title, Image
+local MainSection = MainTab:CreateSection("Home")
+
+local Button = MainTab:CreateButton({
+   Name = "🦘InfJump 🦘",
+   Callback = function()
+    local InfiniteJumpEnabled = true
+    game:GetService("UserInputService").JumpRequest:connect(function()
+	if InfiniteJumpEnabled then
+		game:GetService"Players".LocalPlayer.Character:FindFirstChildOfClass'Humanoid':ChangeState("Jumping")
+	end
+end)
+   end,
+})
+local AutoGear = MainTab:CreateDropdown({
+   Name = "⚙ Autobuy Gear ⚙",
+   Options = {"Slap 1","Speed Coil", "Speed Combo", "Gravity Coil"},
+   CurrentOption = {"Slap 1"},
+   MultipleOptions = true,
+   Flag = "AutoGear",
+   Callback = function(Options)
+    if Options = "Slap 1" then
+        print("slap works")
+    end
+    if Options = "Speed Coil" then
+        print("Speed coil works")
+    end
+   end,
+})
+
+
+
+
+
+
+
+local StealingTab = Window:CreateTab("🥴 Stealing 🥴", nil) -- Title, Image
+local StealingSection = StealingTab:CreateSection("🥴 Stealing 🥴")
+
+local Noclip = StealingTab:CreateButton({
+   Name = "Noclip (click everytime u steal)",
+   Callback = function()
+    
+   end,
+})
+
+local Proxy = StealingTab:CreateButton({
+   Name = "Remove Proxy Prompts (Might need to spam it)",
+   Callback = function()
+    for i,v in ipairs(game:GetService("Workspace"):GetDescendants()) do
+    if v.ClassName == "ProximityPrompt" then
+     v.HoldDuration = 0
+    end
+   end,
+})
+
+local SpeedDivider = StealingTab:CreateDivider()
+
+local Something = StealingTab:CreateKeybind({
+   Name = "Macro (FOR PC)",
+   CurrentKeybind = "Q",
+   HoldToInteract = true,
+   Flag = "Macro1",
+   Callback = function(Keybind)
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = (50)
+   end,
+})
+
+local Something2 = StealingTab:CreateKeybind({
+   Name = "Normal Speed (FOR PC)",
+   CurrentKeybind = "T",
+   HoldToInteract = false,
+   Flag = "Macro4",
+   Callback = function(Keybind)
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = (27)
+   end,
+})
+
+local SpeedMobileDivider = StealingTab:CreateDivider()
+
+local SpeedMobile = StealingTab:CreateButton({
+   Name = "Speed Macro (FOR MOBILE, KEEP CLICKING AFTER INJECTION IF IT CHANGES BACK)",
+   Callback = function()
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = (50)
+   end,
+})
+
+local SpeedMobile2 = StealingTab:CreateButton({
+   Name = "Normal Speed 4 Mobile",
+   Callback = function()
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = (27)
+   end,
+})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+local OtherTab = Window:CreateTab("👀 Other 👀", nil) -- Title, Image
+local OtherSection = OtherTab:CreateSection("👀 Other 👀")
+
+local InfButton = OtherTab:CreateButton({
+   Name = "Inf Yield",
+   Callback = function()
+loadstring(game:HttpGet('https://raw.githubusercontent.com/DarkNetworks/Infinite-Yield/main/latest.lua'))()
+   end,
+})
+
+local Discord = OtherTab:CreateButton({
+   Name = "Discord (look inside console)",
+   Callback = function()
+    print ("discord.gg/uglyscripts")
+   end,
+})
+
+local Deloader = OtherTab:CreateButton({
+   Name = "Deload the Menu",
+   Callback = function()
+    Rayfield:Destroy()
+   end,
+})
