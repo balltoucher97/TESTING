@@ -13,8 +13,8 @@ local Window = Rayfield:CreateWindow({
    DisableBuildWarnings = false, -- Prevents Rayfield from warning when the script has a version mismatch with the interface
 
    ConfigurationSaving = {
-      Enabled = false,
-      FolderName = nil, -- Create a custom folder for your hub/game
+      Enabled = true,
+      FolderName = BoritosConfigFolder, -- Create a custom folder for your hub/game
       FileName = "BoritosFolder"
    },
 
@@ -28,7 +28,7 @@ local Window = Rayfield:CreateWindow({
    KeySettings = {
       Title = "Boritos Key System",
       Subtitle = "Key System",
-      Note = "Friend borito himself to get the key or give him money", -- Use this to tell the user how to get a key
+      Note = "Add/Pay Boritoo to obtain the key", -- Use this to tell the user how to get a key
       FileName = "BoritosKey", -- It is recommended to use something unique as other scripts using Rayfield may overwrite your key file
       SaveKey = true, -- The user's key will be saved, but if you change the key, they will be unable to use your script
       GrabKeyFromSite = false, -- If this is true, set Key below to the RAW site you would like Rayfield to get the key from
@@ -36,24 +36,10 @@ local Window = Rayfield:CreateWindow({
    }
 })
 
-
-
-
-
+-- All script functions are now down below, anything above this is the core of the script.
 local MainTab = Window:CreateTab("🏠 Home 🏠", nil) -- Title, Image
-local MainSection = MainTab:CreateSection("Home")
-
-local Button = MainTab:CreateButton({
-   Name = "🦘InfJump 🦘",
-   Callback = function()
-    local InfiniteJumpEnabled = true
-    game:GetService("UserInputService").JumpRequest:connect(function()
-	if InfiniteJumpEnabled then
-		game:GetService"Players".LocalPlayer.Character:FindFirstChildOfClass'Humanoid':ChangeState("Jumping")
-	end
-end)
-   end,
-})
+local MainSection = MainTab:CreateSection("🏠 Home 🏠")
+-- autogear might not work at all tbh, the way it's written is very skid like.
 local AutoGear = MainTab:CreateDropdown({
    Name = "⚙ Autobuy Gear ⚙",
    Options = {"Slap 1","Speed Coil", "Speed Combo", "Gravity Coil"},
@@ -70,22 +56,18 @@ local AutoGear = MainTab:CreateDropdown({
    end,
 })
 
-
-
-
-
-
-
+-- Stealing Tab, ADD A NOCLIP FUNCTION!!!!
 local StealingTab = Window:CreateTab("🥴 Stealing 🥴", nil) -- Title, Image
 local StealingSection = StealingTab:CreateSection("🥴 Stealing 🥴")
-
+local GlobalStealDivider = StealingTab:CreateDivider()
+local GlobalSteal = StealingTab:CreateLabel("Any Device Steals", 4483362458, Color3.fromRGB(255, 255, 255), false) -- Title, Icon, Color, IgnoreTheme
 local Noclip = StealingTab:CreateButton({
    Name = "Noclip (click everytime u steal)",
    Callback = function()
     
    end,
 })
-
+-- may need to fix this cus it keeps refreshing everytime making this pointless.
 local Proxy = StealingTab:CreateButton({
    Name = "Remove Proxy Prompts (Might need to spam it)",
    Callback = function()
@@ -95,9 +77,49 @@ local Proxy = StealingTab:CreateButton({
     end
    end,
 })
+local INFJUMP = MainTab:CreateButton({
+   Name = "🦘 InfJump 🦘",
+   Callback = function()
+    local InfiniteJumpEnabled = true
+    game:GetService("UserInputService").JumpRequest:connect(function()
+	if InfiniteJumpEnabled then
+		game:GetService"Players".LocalPlayer.Character:FindFirstChildOfClass'Humanoid':ChangeState("Jumping")
+	end
+end)
+   end,
+})
 
-local SpeedDivider = StealingTab:CreateDivider()
-
+-- All the Mobile Functions/Buttons, since mobiles don't have keyboards to press keybinds.
+local MobileStealSpeedDivider = StealingTab:CreateDivider()
+local MobileSteal = StealingTab:CreateLabel("Mobile Stealing", 4483362458, Color3.fromRGB(255, 255, 255), false) -- Title, Icon, Color, IgnoreTheme
+local SpeedMobile = StealingTab:CreateButton({
+   Name = "Speed Macro (FOR MOBILE, KEEP CLICKING AFTER INJECTION IF IT CHANGES BACK)",
+   Callback = function()
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = (50)
+   end,
+})
+local SpeedMobile2 = StealingTab:CreateButton({
+   Name = "Normal Speed 4 Mobile",
+   Callback = function()
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = (27)
+   end,
+})
+-- Add Functions to the buttons below.
+local LockBase2 = StealingTab:CreateButton({
+   Name = "Lock Base (MOBILE)",
+   Callback = function()
+    
+   end,
+})
+local StealTP2 = StealingTab:CreateButton({
+   Name = "Steal Teleport for Mobile",
+   Callback = function()
+    
+   end,
+})
+-- All the PC Functions/Macros/Keybinded Functions.
+local PCConfigDivider = StealingTab:CreateDivider()
+local PCConfigs = Tab:CreateLabel("PC Steals/Functions", 4483362458, Color3.fromRGB(255, 255, 255), false) -- Title, Icon, Color, IgnoreTheme
 local Something = StealingTab:CreateKeybind({
    Name = "Macro (FOR PC)",
    CurrentKeybind = "Q",
@@ -107,7 +129,26 @@ local Something = StealingTab:CreateKeybind({
         game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = (50)
    end,
 })
-
+-- Add functions
+local Lock = StealingTab:CreateKeybind({
+   Name = "Lock Base",
+   CurrentKeybind = "F",
+   HoldToInteract = true,
+   Flag = "BaseLock",
+   Callback = function(Keybind)
+    
+   end,
+})
+local StealTP = StealingTab:CreateKeybind({
+   Name = "Teleport Whilst you Steal",
+   CurrentKeybind = "V",
+   HoldToInteract = true,
+   Flag = "StealTP",
+   Callback = function(Keybind)
+    
+   end,
+})
+-- Already has a function.
 local Something2 = StealingTab:CreateKeybind({
    Name = "Normal Speed (FOR PC)",
    CurrentKeybind = "T",
@@ -118,60 +159,7 @@ local Something2 = StealingTab:CreateKeybind({
    end,
 })
 
-local SpeedMobileDivider = StealingTab:CreateDivider()
-
-local SpeedMobile = StealingTab:CreateButton({
-   Name = "Speed Macro (FOR MOBILE, KEEP CLICKING AFTER INJECTION IF IT CHANGES BACK)",
-   Callback = function()
-    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = (50)
-   end,
-})
-
-local SpeedMobile2 = StealingTab:CreateButton({
-   Name = "Normal Speed 4 Mobile",
-   Callback = function()
-    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = (27)
-   end,
-})
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+-- Misc Tab / not related to the game
 local OtherTab = Window:CreateTab("👀 Other 👀", nil) -- Title, Image
 local OtherSection = OtherTab:CreateSection("👀 Other 👀")
 
@@ -181,17 +169,16 @@ local InfButton = OtherTab:CreateButton({
 loadstring(game:HttpGet('https://raw.githubusercontent.com/DarkNetworks/Infinite-Yield/main/latest.lua'))()
    end,
 })
-
 local Discord = OtherTab:CreateButton({
    Name = "Discord (look inside console)",
    Callback = function()
     print ("discord.gg/uglyscripts")
    end,
 })
-
 local Deloader = OtherTab:CreateButton({
    Name = "Deload the Menu",
    Callback = function()
     Rayfield:Destroy()
    end,
 })
+Rayfield:LoadConfiguration()
